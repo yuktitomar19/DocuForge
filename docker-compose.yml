@@ -1,0 +1,24 @@
+name: docuforge
+
+services:
+  backend:
+    container_name: docuforge_backend
+    build: ./backend
+    ports:
+      - "8003:8003"
+    volumes:
+      - ./backend/uploads:/app/uploads
+    env_file:
+      - ./backend/.env
+    environment:
+      - PYTHONUNBUFFERED=1
+    restart: unless-stopped
+
+  frontend:
+    container_name: docuforge_frontend
+    build: ./frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+    restart: unless-stopped

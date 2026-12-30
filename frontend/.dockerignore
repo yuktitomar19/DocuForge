@@ -1,0 +1,9 @@
+.dart_tool
+.packages
+.flutter-plugins
+.flutter-plugins-dependencies
+.DS_Store
+lib
+pubspec.yaml
+pubspec.lock
+test
